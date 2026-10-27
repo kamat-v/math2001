@@ -30,11 +30,11 @@ example {p k : ℝ} (hk : 0 ≤ k) (h : p ^ 2 ≤ k ^ 2) : -k ≤ p ∧ p ≤ k 
     · addarith [h3]
     · calc
         -k ≤ 0 := by addarith [hk]
-        _ ≤ k := hk
+        _ ≤ k := by rel[hk]
         _ ≤ p := by addarith [h4]
   · obtain h5 | h6 := nonneg_or_nonpos_of_mul_nonneg h1
     · addarith [h5]
     · calc
         p ≤ -k := by addarith [h6]
         _ ≤ 0 := by addarith [hk]
-        _ ≤ k := hk
+        _ ≤ k := by rel[hk]
