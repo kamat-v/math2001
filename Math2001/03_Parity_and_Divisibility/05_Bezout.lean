@@ -52,7 +52,12 @@ example {n : ℤ} (hn : 6 ∣ 11 * n) : 6 ∣ n := by
     _ = 6 * (-1 * a + 2 * n) := by ring
 
 example {a : ℤ} (ha : 7 ∣ 5 * a) : 7 ∣ a := by
-  sorry
+  obtain ⟨n,hn⟩ := ha
+  use -2 * a + 3 * n
+  calc
+    a = -14 * a + 3 * (5 * a) := by ring
+    _ = -14 * a + 3 * (7 * n) := by rw[hn]
+    _ = 7 * (-2 * a + 3 * n) := by ring
 
 example {n : ℤ} (h1 : 7 ∣ n) (h2 : 9 ∣ n) : 63 ∣ n := by
   obtain ⟨a, ha⟩ := h1
